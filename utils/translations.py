@@ -3,7 +3,7 @@ Translation manager for bilingual support (English/German)
 Handles language switching and text translations
 """
 
-from typing import Dict, Optional
+from typing import Dict, Optional, List
 import json
 import os
 
