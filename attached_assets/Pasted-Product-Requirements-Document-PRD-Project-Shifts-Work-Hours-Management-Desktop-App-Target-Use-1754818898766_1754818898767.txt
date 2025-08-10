@@ -1,0 +1,482 @@
+Product Requirements Document (PRD)
+Project: Shifts & Work Hours Management Desktop App
+Target User: Cleaning company managers, supervisors, and administrators (non-technical users).
+ Languages: English & German.
+
+1. Purpose and Goals
+The goal is to provide an easy-to-use desktop application for managing employees’ work schedules, shifts, and hours worked, including detailed assignment tracking between employees and clients.
+ The app should:
+Simplify shift scheduling and assignment.
+
+
+Provide bilingual (English/German) interface.
+
+
+Track hours worked per employee, per client, and overall.
+
+
+Offer visual, interactive scheduling (drag-and-drop).
+
+
+Generate downloadable timetables and charts as PDF reports.
+
+
+
+2. Core Features
+2.1 Employee & Client Management
+Add, edit, delete employees and clients.
+
+
+Store details:
+
+
+Employees: Name, contact, position, availability, assigned clients, total hours, notes.
+
+
+Clients: Name, location, cleaning frequency, notes.
+
+
+Assign clients to employees or employees to clients.
+
+
+
+2.2 Shift & Schedule Management
+Drag-and-drop timetable editor:
+
+
+Drag employees onto client time slots or vice versa.
+
+
+Drag assignments to different dates/times.
+
+
+Multiple views: Daily, Weekly, Monthly.
+
+
+View both:
+
+
+Employee schedules: Which client, when, duration.
+
+
+Client schedules: Which employee(s), when, duration.
+
+
+Highlight conflicts or overlaps in schedule.
+
+
+Auto-save schedule changes.
+
+
+
+2.3 Time Tracking & Calculations
+Calculate total hours worked:
+
+
+Per employee (total, by client, by time period).
+
+
+Per client (total hours assigned).
+
+
+For the entire company.
+
+
+Filter hours reports by date range, employee, or client.
+
+
+Support overtime calculation.
+
+
+
+2.4 Data Visualization & Reporting
+Charts:
+
+
+Hours worked per employee (bar chart).
+
+
+Hours worked per client (pie chart).
+
+
+Weekly/monthly trends (line chart).
+
+
+Export as PDF:
+
+
+Timetables.
+
+
+Charts.
+
+
+Summary reports.
+
+
+PDFs should have company branding/logo.
+
+
+
+2.5 Multi-language Support (English/German)
+Language toggle in settings.
+
+
+All UI labels, buttons, and menus translated.
+
+
+Support UTF-8 for names with accents or umlauts (e.g., “Müller”).
+
+
+
+3. Non-Functional Requirements
+3.1 Usability
+Simple, intuitive UI for non-technical users.
+
+
+Clear icons, large buttons, minimal menus.
+
+
+Drag-and-drop interaction for main scheduling tasks.
+
+
+3.2 Performance
+Load schedules instantly (<2s for up to 500 entries).
+
+
+PDF export within 3 seconds for typical reports.
+
+
+3.3 Platform & Tech
+Desktop app: Windows & macOS.
+
+
+Built in Python (PyQt5 / PySide6 or Kivy for GUI).
+
+
+SQLite for local data storage.
+
+
+PDF generation: ReportLab or FPDF.
+
+
+3.4 Security
+Local data encryption (SQLite with password protection).
+
+
+Role-based access (optional for larger companies).
+
+
+
+4. User Flow Example
+Login screen (optional for security).
+
+
+Main dashboard:
+
+
+Quick view: upcoming shifts, total hours this week.
+
+
+Schedule tab:
+
+
+Drag an employee card → Drop into client’s time slot.
+
+
+Or drag client card → Drop into employee’s schedule.
+
+
+Reports tab:
+
+
+Select date range → View charts → Export as PDF.
+
+
+Settings tab:
+
+
+Change language (English/German).
+
+
+Manage employee/client records.
+
+
+
+5. Deliverables
+Fully functional bilingual desktop application.
+
+
+User manual in English & German.
+
+
+Sample dataset for testing.
+
+
+PDF export templates for schedules & charts.
+
+
+
+6. Future Enhancements (Nice-to-Have)
+Cloud sync for multi-device usage.
+
+
+Mobile companion app for employees.
+
+
+Automated reminders for shifts.
+
+
+Integration with payroll software.
+
+
+
+Feature-to-Screen Wireframe Mapping
+
+1. Login / Welcome Screen (Optional if security is needed)
+Purpose: Control access, allow language selection before entry.
+ Key UI Elements:
+Company logo & name.
+
+
+Username & password fields.
+
+
+Language dropdown (English / Deutsch).
+
+
+"Login" button.
+
+
+"Continue without login" option (optional).
+
+
+
+2. Main Dashboard
+Purpose: Quick overview of schedules, hours, and navigation to other features.
+ Key UI Elements:
+Navigation menu (left side or top bar):
+
+
+Dashboard
+
+
+Schedule
+
+
+Employees
+
+
+Clients
+
+
+Reports
+
+
+Settings
+
+
+Quick stats cards:
+
+
+Total hours worked this week.
+
+
+Upcoming shifts today.
+
+
+Active employees count.
+
+
+Mini chart: Hours worked per client this week.
+
+
+Shortcuts: "Add Employee" / "Add Client" buttons.
+
+
+
+3. Schedule Screen (Drag & Drop)
+Purpose: Assign employees to clients and manage shift times.
+ Key UI Elements:
+View toggle: Daily / Weekly / Monthly.
+
+
+Timetable grid:
+
+
+Rows: Employees (when viewing by employee) OR Clients (when viewing by client).
+
+
+Columns: Time slots.
+
+
+Side panel with draggable cards:
+
+
+Employees list (photo + name + role).
+
+
+Clients list (name + location).
+
+
+Drag-and-drop:
+
+
+Drag employee → Drop into client slot.
+
+
+Drag client → Drop into employee slot.
+
+
+Shift detail popup (on click):
+
+
+Employee name.
+
+
+Client name.
+
+
+Start & end time.
+
+
+Duration.
+
+
+Notes.
+
+
+"Edit" / "Delete" buttons.
+
+
+Conflict indicator for overlapping shifts.
+
+
+Save changes button (auto-save optional).
+
+
+
+4. Employee Management
+Purpose: View, edit, and manage employee data.
+ Key UI Elements:
+Table/list view:
+
+
+Name, Role, Contact, Assigned Clients, Total Hours (current month).
+
+
+Action buttons:
+
+
+Add Employee.
+
+
+Edit Employee.
+
+
+Delete Employee.
+
+
+Employee detail panel:
+
+
+Personal info.
+
+
+Assigned shifts.
+
+
+Hour breakdown by client.
+
+
+Notes section.
+
+
+
+5. Client Management
+Purpose: Manage client details and cleaning schedules.
+ Key UI Elements:
+Table/list view:
+
+
+Name, Location, Frequency, Assigned Employees.
+
+
+Action buttons:
+
+
+Add Client.
+
+
+Edit Client.
+
+
+Delete Client.
+
+
+Client detail panel:
+
+
+Contact info.
+
+
+Cleaning schedule.
+
+
+Assigned employees.
+
+
+Notes section.
+
+
+
+6. Reports & Charts
+Purpose: View and export work hour analytics.
+ Key UI Elements:
+Date range picker.
+
+
+Charts:
+
+
+Hours per employee (bar chart).
+
+
+Hours per client (pie chart).
+
+
+Weekly/monthly trend (line chart).
+
+
+Filter options:
+
+
+By employee.
+
+
+By client.
+
+
+Export as PDF button.
+
+
+
+7. Settings
+Purpose: Adjust preferences and manage localization.
+ Key UI Elements:
+Language selection (English / Deutsch).
+
+
+Time format (12h/24h).
+
+
+Data backup/restore.
+
+
+Role-based access (optional).
+
+
+Company branding (logo for reports).
+
+
+
